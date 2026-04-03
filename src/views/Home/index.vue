@@ -241,14 +241,19 @@
               </div>
               <div class="problem-row">
                 <span class="problem-label">责任人：</span>
-                <el-input
+                <el-select
                   v-model="problem.respEmployee"
-                  class="problem-input"
-                  type="textarea"
-                  autosize
                   disabled
-                  v-keyboard-focus
-                ></el-input>
+                  size="small"
+                >
+                  <el-option
+                    v-for="item in respEmployeeOptions"
+                    :key="item.value"
+                    :label="item.label"
+                    :value="item.value"
+                  >
+                  </el-option>
+                </el-select>
                 <span class="problem-label">问题来源：</span>
                 <el-select
                   v-model="problem.problemSource"
@@ -560,15 +565,19 @@
       </div>
       <div class="problem-row">
         <span class="problem-label">责任人：</span>
-        <el-input
+        <el-select
           v-model="dialogProblemData.respEmployee"
-          class="problem-input"
-          type="textarea"
-          autosize
           disabled
-          v-keyboard-focus
+          size="small"
         >
-        </el-input>
+          <el-option
+            v-for="item in respEmployeeOptions"
+            :key="item.value"
+            :label="item.label"
+            :value="item.value"
+          >
+          </el-option>
+        </el-select>
         <span class="problem-label">问题来源：</span>
         <el-select
           v-model="dialogProblemData.problemSource"
@@ -750,7 +759,7 @@ export default {
     this.setTableMaxHeight();
     window.addEventListener("resize", this.setTableMaxHeight);
     window.getRespDept((res) => {
-      console.log(res, "getRespDept");
+      console.log('获取责任部门返回：', JSON.parse(JSON.stringify(res)));
       this.respDeptOptions = res;
     });
     window.getRespTeam((res) => {
@@ -810,27 +819,11 @@ export default {
       this.syncProblemData();
       let saveData = {};
       if (type === "HandleInspection") {
-        console.log(this.dialogTestData, "HandleInspection");
       } else if (type === "HandleQuestion") {
-        console.log(this.dialogProblemData, "HandleQuestion");
-        let aa = {
-          ...this.dialogProblemData,
-        };
-        console.log(aa, "aa");
-        const questionId = aa.questionId;
-        const isHandle = aa.isHandle;
-        const handleReMark = aa.handleReMark;
-        const handImgs = aa.handImgs;
-        console.log(
-          questionId,
-          "questionId",
-          isHandle,
-          "isHandle",
-          handleReMark,
-          "handleReMark",
-          handImgs,
-          "handImgs",
-        );
+        const questionId = this.dialogProblemData.questionId;
+        const isHandle = this.dialogProblemData.isHandle;
+        const handleReMark = this.dialogProblemData.handleReMark;
+        const handImgs = this.dialogProblemData.handImgs;
         saveData = {
           flag: type,
           id: questionId,
@@ -848,15 +841,15 @@ export default {
           return;
         }
         this.dialogProblemVisible = false;
-        console.log(saveData, "saveData");
+        console.log('处置问题参数：', JSON.parse(JSON.stringify(saveData)));
         // 保存数据
         window.InspectionOnlineSingleSave(saveData, (res) => {
+          console.log('处置问题返回：', JSON.parse(JSON.stringify(res)));
           this.problemList.find(
             (item) => item.questionId === saveData.id,
           ).handleBy = res.handleBy;
         });
       }
-      console.log(saveData, "saveData");
     },
     handleOpenDialog(item, index, type) {
       if (this.pushFlag) {
@@ -868,12 +861,10 @@ export default {
         this.dialogTestData = item;
         // 避免图片预览被覆盖
         this.dialogTestVisible = this.dialogVisible !== true;
-        console.log(this.dialogTestData);
       } else if (type === "problem") {
         this.dialogProblemData = item;
         // 避免图片预览被覆盖
         this.dialogProblemVisible = this.dialogVisible !== true;
-        console.log(this.dialogProblemData);
       }
     },
     // 推送飞书
@@ -916,8 +907,9 @@ export default {
             };
             data.pushStatus = 1;
           }
-          console.log(pushData, "推送飞书");
+          console.log('推送飞书参数：', JSON.parse(JSON.stringify(pushData)));
           window.pushFeiShu(pushData, (res) => {
+            console.log('推送飞书返回：', JSON.parse(JSON.stringify(res)));
             if (res.code === "0") {
               this.$message({
                 message: "推送飞书成功",
@@ -943,7 +935,6 @@ export default {
         });
     },
     customDisable(item) {
-      console.log(item);
       return this.originalData.orderStatus === 3 || this.showIsHandle === "2";
     },
     // 扫码
@@ -978,8 +969,9 @@ export default {
     },
     // 查询检验项和问题
     getData(value) {
+      console.log('检验项查询参数：', JSON.parse(JSON.stringify(value)));
       window.dataItem(value, (data) => {
-        console.log(data, "获取问题");
+        console.log('查询检验项返回：', JSON.parse(JSON.stringify(data)));
         if (data.code === "0") {
           // 保存原始数据
           this.originalData = { ...data };
@@ -1210,10 +1202,11 @@ export default {
           ),
           flag: "Handle",
         };
-        console.log("保存数据:", saveData);
+        console.log('保存提交参数：', JSON.parse(JSON.stringify(saveData)));
 
         // 调用保存接口
         window.InspectionOnlineSaveAndSubmit(saveData, (response) => {
+          console.log('保存提交返回：', JSON.parse(JSON.stringify(response)));
           if (response.code === 0 || response.code === "0") {
             this.$message({
               message: "保存成功",
