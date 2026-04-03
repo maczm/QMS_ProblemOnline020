@@ -1087,7 +1087,7 @@ export default {
       this.searchTimer = setTimeout(() => {
         const params = this.buildQueryParams();
         this.getData(params);
-      }, 500);
+      }, 2000);
     },
     // 处理月顺序号搜索
     handleMonthlySequenceSearch() {
