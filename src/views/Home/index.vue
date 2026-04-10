@@ -795,17 +795,21 @@ export default {
 
     // 过滤后的问题列表
     filteredProblemList() {
+      // 先过滤空内容
+      let list = this.problemList.filter(
+        (problem) => problem.question && problem.question.trim() !== ""
+      );
       if (this.showIsHandle === "0") {
         // 显示未处置的问题
-        return this.problemList.filter((problem) => problem.isHandle !== 1);
+        return list.filter((problem) => problem.isHandle !== 1);
       } else if (this.showIsHandle === "1") {
         // 显示已处置未确认的问题
-        return this.problemList.filter(
+        return list.filter(
           (problem) => problem.isHandle === 1 && problem.isClose !== 1,
         );
       } else {
         // 显示已处置已确认的问题
-        return this.problemList.filter(
+        return list.filter(
           (problem) => problem.isHandle === 1 && problem.isClose === 1,
         );
       }
