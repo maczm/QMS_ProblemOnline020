@@ -714,10 +714,8 @@ export default {
       problemSourceOptions: [],
 
       // 新增数据
-      tableMaxHeight: 300,
       inspectionList: [],
       problemList: [],
-      nextProblemId: 1,
 
       // 图片上传相关
       dialogImageUrl: "",
@@ -760,7 +758,7 @@ export default {
     this.setTableMaxHeight();
     window.addEventListener("resize", this.setTableMaxHeight);
     window.getRespDept((res) => {
-      console.log('获取责任部门返回：', JSON.parse(JSON.stringify(res)));
+
       this.respDeptOptions = res;
     });
     window.getRespTeam((res) => {
@@ -850,10 +848,10 @@ export default {
           return;
         }
         this.dialogProblemVisible = false;
-        console.log('处置问题参数：', JSON.parse(JSON.stringify(saveData)));
+
         // 保存数据
         window.InspectionOnlineSingleSave(saveData, (res) => {
-          console.log('处置问题返回：', JSON.parse(JSON.stringify(res)));
+
           this.problemList.find(
             (item) => item.questionId === saveData.id,
           ).handleBy = res.handleBy;
@@ -916,9 +914,9 @@ export default {
             };
             data.pushStatus = 1;
           }
-          console.log('推送飞书参数：', JSON.parse(JSON.stringify(pushData)));
+
           window.pushFeiShu(pushData, (res) => {
-            console.log('推送飞书返回：', JSON.parse(JSON.stringify(res)));
+
             if (res.code === "0") {
               this.$message({
                 message: "推送飞书成功",
@@ -978,9 +976,9 @@ export default {
     },
     // 查询检验项和问题
     getData(value) {
-      console.log('检验项查询参数：', JSON.parse(JSON.stringify(value)));
+
       window.dataItem(value, (data) => {
-        console.log('查询检验项返回：', JSON.parse(JSON.stringify(data)));
+
         if (data.code === "0") {
           // 保存原始数据
           this.originalData = { ...data };
@@ -1250,11 +1248,11 @@ export default {
           ),
           flag: "Handle",
         };
-        console.log('保存提交参数：', JSON.parse(JSON.stringify(saveData)));
+
 
         // 调用保存接口
         window.InspectionOnlineSaveAndSubmit(saveData, (response) => {
-          console.log('保存提交返回：', JSON.parse(JSON.stringify(response)));
+
           if (response.code === 0 || response.code === "0") {
             this.$message({
               message: "保存成功",
@@ -1268,7 +1266,7 @@ export default {
           }
         });
       } catch (error) {
-        console.error("保存失败:", error);
+
         this.$message({
           message: "保存失败: " + error.message,
           type: "error",
@@ -1459,7 +1457,7 @@ export default {
         this.syncProblemData();
         this.$message.success("图片上传成功");
       } catch (error) {
-        console.error("图片上传失败:", error);
+
         this.$message.error("图片上传失败: " + error.message);
       }
     },
